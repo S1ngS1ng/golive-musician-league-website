@@ -1,62 +1,18 @@
 import { Container, Box, Title, Text, Image, Anchor, Button, Stack } from '@mantine/core';
-import Script from 'next/script';
+import { PayPalDonateButton } from '../../components/paypal-donate-button/paypal-donate-button';
 
 export default async function Donate() {
   return (
     <Container size="lg">
-      <Script
-        src="https://www.paypal.com/sdk/js?client-id=BAAnG0DPDcIULStChtLN1d_CLPY_ZrRvybgVmde9Ptq_KhYEthtmZTkvo3dr0pv9btjH_ljgVJL3MBTFgM&components=hosted-buttons&enable-funding=venmo&currency=USD"
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
-      <Script id="paypal-hosted-button-KP6G4QB99UCEC" strategy="afterInteractive">
-        {`
-          (function renderPayPalHostedButton(retries) {
-            var container = document.getElementById('paypal-container-KP6G4QB99UCEC');
-
-            if (!container) {
-              return;
-            }
-
-            if (container.hasChildNodes()) {
-              return;
-            }
-
-            if (window.paypal && window.paypal.HostedButtons) {
-              window.paypal.HostedButtons({
-                hostedButtonId: 'KP6G4QB99UCEC'
-              }).render('#paypal-container-KP6G4QB99UCEC');
-              return;
-            }
-
-            if (retries > 0) {
-              window.setTimeout(function () {
-                renderPayPalHostedButton(retries - 1);
-              }, 250);
-            }
-          })(20);
-        `}
-      </Script>
-
       <Stack gap="xl">
         <Box>
           <Title order={2} my="md">
-            Donate via PayPal or Venmo
+            Donate via PayPal or Card
           </Title>
           <Text mb="md">
-            Use the secure PayPal checkout below to donate with PayPal or Venmo.
+            Use the secure PayPal checkout below. You can pay with a PayPal account or a credit or debit card.
           </Text>
-          <Box
-            id="paypal-container-KP6G4QB99UCEC"
-            style={{
-              display: 'block',
-              width: '100%',
-              maxWidth: 420,
-              minWidth: 280,
-              minHeight: 120,
-              overflow: 'visible',
-            }}
-          />
+          <PayPalDonateButton />
         </Box>
 
         <Box>
@@ -81,14 +37,14 @@ export default async function Donate() {
           </Title>
 
           <Text mb="md">
-            You can also support us directly through Venmo. Scan the QR code below or tap the link.
+            You can also support us directly through Venmo. On your phone, tap the button below. On a computer, scan the QR code with your phone.
           </Text>
 
           <Anchor
             href="https://venmo.com/Golive-musician"
             target="_blank"
             rel="noopener noreferrer">
-            <Button color="blue" mb="md">Open Venmo</Button>
+            <Button color="blue" mb="md">Open in Venmo</Button>
           </Anchor>
 
           <Box ta="center">
