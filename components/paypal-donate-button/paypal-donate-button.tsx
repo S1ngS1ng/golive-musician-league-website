@@ -12,6 +12,7 @@ const SDK_URL = `https://www.paypal.com/sdk/js?client-id=${CLIENT_ID}&components
 // PayPal's own page for the same button, used when the embedded one can't load.
 const PAYMENT_PAGE_URL = `https://www.paypal.com/ncp/payment/${HOSTED_BUTTON_ID}`;
 const SLOW_LOAD_MS = 8000;
+const CARD_BUTTON_LABEL = 'Credit or debit card checkout';
 
 type PayPalWindow = Window & {
   paypal?: {
@@ -42,6 +43,12 @@ export function PayPalDonateButton() {
 
     try {
       await hostedButtons({ hostedButtonId: HOSTED_BUTTON_ID }).render(`#${CONTAINER_ID}`);
+      // PayPal labels its card button just "Checkout". If PayPal changes its markup,
+      // this does nothing and the original label stays.
+      const cardButton = container.querySelector('#checkout-button');
+      if (cardButton) {
+        cardButton.textContent = CARD_BUTTON_LABEL;
+      }
       setStatus('ready');
     } catch {
       setStatus('unavailable');
