@@ -95,6 +95,14 @@
   &:focus-visible { outline: 3px solid var(--series-on-strip); outline-offset: 3px; }
 }
 
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.elsewhere {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--series-on-strip);
+}
+
 .section { padding-block: clamp(40px, 6vw, 72px) 0; }
 
 .sectionHead {

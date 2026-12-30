@@ -23,13 +23,8 @@ const formats = [
   },
   {
     name: 'Original music',
-    nameZh: '原创音乐会',
-    description: 'Songwriters from our community perform their own songs.',
-  },
-  {
-    name: 'Release shows',
-    nameZh: '新作专场',
-    description: 'One act brings a new record to the stage, with guests.',
+    nameZh: '原创音乐',
+    description: 'Songwriters and bands perform their own work, from shared bills to EP release shows.',
   },
 ];
 

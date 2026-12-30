@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
-import { CONTACT_EMAIL, INSTAGRAM_URL, YOUTUBE_URL } from '../../data/contact';
-import { splitEvents } from '../../data/events';
+import { CONTACT_EMAIL, INSTAGRAM_URL, XIAOHONGSHU_URL, YOUTUBE_URL } from '../../data/contact';
+import { splitEvents, type GoLiveEvent } from '../../data/events';
 import { series, type SeriesId } from '../../data/series';
 import { formatEventDate, formatEventTime } from '../../lib/event-format';
 import classes from './series-page.module.css';
@@ -20,9 +20,24 @@ type SeriesPageProps = {
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 
+function NextEvent({ event }: { event: GoLiveEvent }) {
+  return (
+    <div className={classes.nextEvent}>
+      <div>
+        <h3>{event.title}</h3>
+        <p lang="zh">{event.titleZh}</p>
+        <p>{formatEventDate(event)}, {formatEventTime(event)} · {event.location}</p>
+        <p>{event.description}</p>
+      </div>
+      {event.link && <a className={classes.button} href={event.link.href} {...external}>{event.link.label}</a>}
+    </div>
+  );
+}
+
 export function SeriesPage(props: SeriesPageProps) {
   const { name, nameZh } = series[props.id];
   const { upcoming, past } = splitEvents(props.id);
+  const elsewhere = splitEvents().upcoming;
 
   return (
     <article className={clsx(classes.page, props.themeClassName)}>
@@ -43,21 +58,23 @@ export function SeriesPage(props: SeriesPageProps) {
       <section className={classes.next}>
         <div className={classes.inner}>
           <h2>Next up</h2>
-          {upcoming.length > 0 ? upcoming.map((event) => (
-            <div key={event.id} className={classes.nextEvent}>
-              <div>
-                <h3>{event.title}</h3>
-                <p lang="zh">{event.titleZh}</p>
-                <p>{formatEventDate(event)}, {formatEventTime(event)} · {event.location}</p>
-                <p>{event.description}</p>
+          {upcoming.map((event) => <NextEvent key={event.id} event={event} />)}
+          {upcoming.length === 0 && (
+            <>
+              <div className={classes.nextEvent}>
+                <p>The next {name} date isn’t set yet. Follow us to hear when it is.</p>
+                <div className={classes.buttons}>
+                  <a className={classes.button} href={INSTAGRAM_URL} {...external}>Instagram</a>
+                  <a className={classes.button} href={XIAOHONGSHU_URL} lang="zh" {...external}>小红书</a>
+                </div>
               </div>
-              {event.link && <a className={classes.button} href={event.link.href} {...external}>{event.link.label}</a>}
-            </div>
-          )) : (
-            <div className={classes.nextEvent}>
-              <p>The next date isn’t set yet. Follow us to hear when it is.</p>
-              <a className={classes.button} href={INSTAGRAM_URL} {...external}>Follow on Instagram</a>
-            </div>
+              {elsewhere.length > 0 && (
+                <>
+                  <h3 className={classes.elsewhere}>Meanwhile at GoLive</h3>
+                  {elsewhere.map((event) => <NextEvent key={event.id} event={event} />)}
+                </>
+              )}
+            </>
           )}
         </div>
       </section>
