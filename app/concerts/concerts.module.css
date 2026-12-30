@@ -1,0 +1,8 @@
+.theme {
+  --series-field: linear-gradient(#3a0a1a, #64122a);
+  --series-on-field: #ffe9e2;
+  --series-strip: #ff8a6b;
+  --series-on-strip: #2e0714;
+  --series-accent: light-dark(#a3203d, #ff9d84);
+  --series-title-font: var(--font-concerts), 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+}
