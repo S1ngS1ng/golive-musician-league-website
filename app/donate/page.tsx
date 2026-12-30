@@ -1,106 +1,80 @@
-import { Container, Box, Title, Text, Image, Anchor, Button, Stack } from '@mantine/core';
-import Script from 'next/script';
+import { Container, Box, Title, Text, Image, Anchor, Button, Paper, SimpleGrid, Stack } from '@mantine/core';
+
+const PAYPAL_DONATE_BUTTON_ID = 'Q768NRXRP9K44';
+
+const buttonProps = { fullWidth: true, h: 42, radius: 4, fz: 16, fw: 700 };
+// Room for four lines, so the buttons line up when the cards sit side by side.
+const descriptionProps = { mih: { md: '6.2em' } };
 
 export default async function Donate() {
   return (
-    <Container size="lg">
-      <Script
-        src="https://www.paypal.com/sdk/js?client-id=BAAnG0DPDcIULStChtLN1d_CLPY_ZrRvybgVmde9Ptq_KhYEthtmZTkvo3dr0pv9btjH_ljgVJL3MBTFgM&components=hosted-buttons&enable-funding=venmo&currency=USD"
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
-      <Script id="paypal-hosted-button-KP6G4QB99UCEC" strategy="afterInteractive">
-        {`
-          (function renderPayPalHostedButton(retries) {
-            var container = document.getElementById('paypal-container-KP6G4QB99UCEC');
+    <Container size="lg" py="xl">
+      <Box maw={{ base: 440, md: 'none' }} mx="auto">
+        <Title order={1} mb="xs">Donate</Title>
+        <Text mb="xl">
+          Your employer may match your donation.{' '}
+          <Anchor href="#benevity">See how to give through Benevity</Anchor>.
+        </Text>
 
-            if (!container) {
-              return;
-            }
+        <SimpleGrid cols={{ base: 1, md: 3 }} spacing="lg">
+          <Paper withBorder radius="md" p="lg">
+            <Stack gap="md">
+              <Title order={2} size="h3">Venmo</Title>
+              <Text {...descriptionProps}>
+                Donate directly to our Venmo account.
+                <Text span visibleFrom="sm"> Open Venmo here, or scan the QR code with your phone.</Text>
+              </Text>
+              <Button
+                component="a"
+                href="https://venmo.com/Golive-musician"
+                target="_blank"
+                rel="noopener noreferrer"
+                {...buttonProps}>
+                Open in Venmo
+              </Button>
+              <Image
+                src="/donate-venmo.webp"
+                alt="Venmo QR code for GoLive Musician’s League"
+                radius="md"
+                maw={220}
+                mx="auto"
+                visibleFrom="sm"/>
+            </Stack>
+          </Paper>
 
-            if (container.hasChildNodes()) {
-              return;
-            }
+          <Paper withBorder radius="md" p="lg">
+            <Stack gap="md">
+              <Title order={2} size="h3">PayPal or card</Title>
+              <Text {...descriptionProps}>
+                Use a PayPal account or a credit or debit card. You can give once, monthly or yearly.
+              </Text>
+              <form action="https://www.paypal.com/donate" method="post" target="_blank">
+                <input type="hidden" name="hosted_button_id" value={PAYPAL_DONATE_BUTTON_ID} />
+                <Button type="submit" {...buttonProps}>
+                  Donate with PayPal or Card
+                </Button>
+              </form>
+            </Stack>
+          </Paper>
 
-            if (window.paypal && window.paypal.HostedButtons) {
-              window.paypal.HostedButtons({
-                hostedButtonId: 'KP6G4QB99UCEC'
-              }).render('#paypal-container-KP6G4QB99UCEC');
-              return;
-            }
-
-            if (retries > 0) {
-              window.setTimeout(function () {
-                renderPayPalHostedButton(retries - 1);
-              }, 250);
-            }
-          })(20);
-        `}
-      </Script>
-
-      <Stack gap="xl">
-        <Box>
-          <Title order={2} my="md">
-            Donate via PayPal or Venmo
-          </Title>
-          <Text mb="md">
-            Use the secure PayPal checkout below to donate with PayPal or Venmo.
-          </Text>
-          <Box
-            id="paypal-container-KP6G4QB99UCEC"
-            style={{
-              display: 'block',
-              width: '100%',
-              maxWidth: 420,
-              minWidth: 280,
-              minHeight: 120,
-              overflow: 'visible',
-            }}
-          />
-        </Box>
-
-        <Box>
-          <Title order={2} my="md">
-            Donate via Benevity
-          </Title>
-          <Text mb="sm">
-            If your company supports Benevity, you can donate directly through your corporate giving portal. Simply log in to your company’s Benevity page and search for: &quot;GoLive Musician’s League&quot;
-          </Text>
-
-          <Anchor
-            href="https://benevity.com"
-            target="_blank"
-            rel="noopener noreferrer">
-            <Button variant="light">Go to Benevity</Button>
-          </Anchor>
-        </Box>
-
-        <Box>
-          <Title order={3} mb="xs">
-            Donate via Venmo
-          </Title>
-
-          <Text mb="md">
-            You can also support us directly through Venmo. Scan the QR code below or tap the link.
-          </Text>
-
-          <Anchor
-            href="https://venmo.com/Golive-musician"
-            target="_blank"
-            rel="noopener noreferrer">
-            <Button color="blue" mb="md">Open Venmo</Button>
-          </Anchor>
-
-          <Box ta="center">
-            <Image
-              src="/donate-venmo.webp"   // <-- replace with your QR path
-              alt="Venmo QR Code"
-              radius="md"
-              maw={220}
-              mx="auto"/>
-          </Box>
-        </Box>
-      </Stack>
+          <Paper withBorder radius="md" p="lg" id="benevity">
+            <Stack gap="md">
+              <Title order={2} size="h3">Benevity</Title>
+              <Text {...descriptionProps}>
+                If your company uses Benevity, log in to its giving portal and search for &quot;GoLive Musician’s League&quot;.
+              </Text>
+              <Button
+                component="a"
+                href="https://benevity.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                {...buttonProps}>
+                Go to Benevity
+              </Button>
+            </Stack>
+          </Paper>
+        </SimpleGrid>
+      </Box>
     </Container>
   );
 }
