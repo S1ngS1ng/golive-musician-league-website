@@ -1,4 +1,5 @@
-import { Container, Stack, Text, Title } from '@mantine/core';
+import { Anchor, Container, Stack, Text, Title } from '@mantine/core';
+import { CONTACT_EMAIL } from '../../data/contact';
 
 export default function About() {
   return (
@@ -9,10 +10,10 @@ export default function About() {
           GoLive Musician’s League is a non-profit organization dedicated to promoting live music culture, supporting original music, nurturing emerging bands, and actively collaborating with local businesses. Our mission is to create more stage opportunities for music enthusiasts while helping our partners attract audiences—achieving true mutual benefit.
         </Text>
         <Text>
-          We began as an organically formed music community called “Weekend Jam,” initiated in late 2023 by a group of friends who share a passion for singing, instrumental performance, and the thrill of being on stage. Initially hosted as restaurant gigs, our events featured mostly amateur musicians with full-time jobs, often performing in a spontaneous, jam-style format. The jam style is perfect for attracting musicians to participate. Periodically, we also organize rehearsals and host high-quality themed concerts.
+          We began as an organically formed music community called “Weekend Jam,” initiated in late 2023 by a group of friends who share a passion for singing, instrumental performance, and the thrill of being on stage. Initially hosted as restaurant gigs, our events featured musicians of all levels, often performing in a spontaneous, jam-style format. The jam style is perfect for attracting musicians to participate. Periodically, we also organize rehearsals and host high-quality themed concerts.
         </Text>
         <Text>
-          As our influence grew, Weekend Jam evolved into a key platform for grassroots music culture in Silicon Valley. Regular performances are held every Saturday evening at several restaurants and bars in the bay area of North California, attracting musicians, vocalists, and music lovers to gather and share the joy and freedom of live music.
+          As our influence grew, Weekend Jam evolved into a key platform for grassroots music culture in Silicon Valley. We now hold events about twice a month around the Bay Area, from open jams to themed concerts, bringing musicians, vocalists, and music lovers together to share the joy and freedom of live music.
         </Text>
 
         <Title order={2} my="md">Vision and Future Development</Title>
@@ -29,18 +30,18 @@ export default function About() {
         </ul>
         <Title order={2} my="md">Outreach and Sponsorship Invitation</Title>
         <Text>
-          GoLive Musician’s League has officially applied for 501(c)(3) nonprofit status, allowing us to legally receive sponsorships and donations from individuals and businesses. We sincerely invite you to join us in cultivating and expanding the local music scene.
+          GoLive Musician’s League is a 501(c)(3) nonprofit organization, so we can receive sponsorships and donations from individuals and businesses. We sincerely invite you to join us in cultivating and expanding the local music scene.
         </Text>
         <Text>
           For individuals or organizations that support us, we offer various forms of appreciation, including but not limited to:
         </Text>
         <ul>
-          <li><b>Music lessons of equivalent value,</b> helping supporters enhance their musical skills</li>
           <li><b>Customized live performances</b> for private parties or special events</li>
           <li><b>Brand exposure for sponsors</b> through performances and our community platforms</li>
         </ul>
         <Text>
-          If you’re interested in supporting our cause or learning more about partnership and sponsorship opportunities, we’d love to hear from you. Your support not only brings a stage to music lovers—it helps ignite the cultural spirit of our community.
+          If you’re interested in supporting our cause or learning more about partnership and sponsorship opportunities, we’d love to hear from you at{' '}
+          <Anchor href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</Anchor>. Your support not only brings a stage to music lovers—it helps ignite the cultural spirit of our community.
         </Text>
       </Stack>
     </Container>
