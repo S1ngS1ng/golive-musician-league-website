@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
-import { CONTACT_EMAIL, INSTAGRAM_URL, XIAOHONGSHU_URL, YOUTUBE_URL } from '../../data/contact';
+import { CONTACT_EMAIL, INSTAGRAM_URL, REDNOTE_URL, YOUTUBE_URL } from '../../data/contact';
 import { splitEvents, type GoLiveEvent } from '../../data/events';
 import { series, type SeriesId } from '../../data/series';
 import { formatEventDate, formatEventTime } from '../../lib/event-format';
@@ -65,7 +65,7 @@ export function SeriesPage(props: SeriesPageProps) {
                 <p>The next {name} date isn’t set yet. Follow us to hear when it is.</p>
                 <div className={classes.buttons}>
                   <a className={classes.button} href={INSTAGRAM_URL} {...external}>Instagram</a>
-                  <a className={classes.button} href={XIAOHONGSHU_URL} lang="zh" {...external}>小红书</a>
+                  <a className={classes.button} href={REDNOTE_URL} {...external}>Rednote</a>
                 </div>
               </div>
               {elsewhere.length > 0 && (
