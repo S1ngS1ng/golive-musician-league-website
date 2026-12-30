@@ -12,7 +12,7 @@ const SDK_URL = `https://www.paypal.com/sdk/js?client-id=${CLIENT_ID}&components
 // PayPal's own page for the same button, used when the embedded one can't load.
 const PAYMENT_PAGE_URL = `https://www.paypal.com/ncp/payment/${HOSTED_BUTTON_ID}`;
 const SLOW_LOAD_MS = 8000;
-const CARD_BUTTON_LABEL = 'Credit or debit card checkout';
+const CARD_BUTTON_LABEL = 'Credit or Debit Card';
 
 type PayPalWindow = Window & {
   paypal?: {
