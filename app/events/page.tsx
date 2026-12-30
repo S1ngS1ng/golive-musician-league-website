@@ -1,42 +1,13 @@
-import { Anchor, Card, Container, Stack, Text, Title } from '@mantine/core';
-import { splitEvents, type GoLiveEvent } from '../../data/events';
+import type { Metadata } from 'next';
+import { Anchor, Container, Stack, Text, Title } from '@mantine/core';
+import { EventCard } from '../../components/event-card/event-card';
+import { splitEvents } from '../../data/events';
 import { INSTAGRAM_URL } from '../../data/contact';
 
 // Rebuild hourly so finished events move to "Past" without a deploy.
 export const revalidate = 3600;
 
-const dateFormat = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Los_Angeles',
-  weekday: 'short',
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-});
-const timeFormat = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Los_Angeles',
-  hour: 'numeric',
-  minute: '2-digit',
-});
-
-function EventCard({ event, showDetails }: { event: GoLiveEvent; showDetails: boolean }) {
-  const start = new Date(event.start);
-  const when = showDetails
-    ? `${dateFormat.format(start)} · ${timeFormat.format(start)}`
-    : dateFormat.format(start);
-
-  return (
-    <Card withBorder radius="md" padding="lg">
-      <Text size="sm" c="dimmed">{when} · {event.location}</Text>
-      <Title order={3} fz="lg" mt={4}>{event.title}</Title>
-      <Text mt="xs">{event.description}</Text>
-      {showDetails && event.link && (
-        <Anchor href={event.link.href} target="_blank" rel="noopener noreferrer" mt="xs">
-          {event.link.label}
-        </Anchor>
-      )}
-    </Card>
-  );
-}
+export const metadata: Metadata = { title: 'Events' };
 
 export default function Events() {
   const { upcoming, past } = splitEvents();

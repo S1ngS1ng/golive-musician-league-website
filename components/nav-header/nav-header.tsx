@@ -13,6 +13,7 @@ const links = [
   { link: '/', label: 'Home' },
   { link: '/about', label: 'About' },
   { link: '/events', label: 'Events' },
+  { link: '/concerts', label: 'Concerts' },
   { link: '/donate', label: 'Donate' },
 ];
 
@@ -39,13 +40,13 @@ export function NavHeader(props: { children: ReactElement }) {
       <header className={classes.header}>
         <div className={classes.inner}>
           <Group wrap="nowrap">
-            <Burger opened={drawerOpened} onClick={toggleDrawer} size="sm" hiddenFrom="sm"/>
+            <Burger opened={drawerOpened} onClick={toggleDrawer} size="sm" hiddenFrom="md"/>
             <Image src={logo} alt="logo" className={classes.logo}/>
             <Title order={2} fz={{ base: '1rem', xs: '1.5rem' }} className={classes.title}>GoLive Musician&#39;s League</Title>
           </Group>
 
           <Group className={classes.navigation}>
-            <Group ml={50} gap={5} className={classes.links} visibleFrom="sm">
+            <Group ml={50} gap={5} className={classes.links} visibleFrom="md">
               {navigationItems}
             </Group>
           </Group>
@@ -61,7 +62,7 @@ export function NavHeader(props: { children: ReactElement }) {
         size="100%"
         padding="md"
         title="Navigation"
-        hiddenFrom="sm"
+        hiddenFrom="md"
         zIndex={1000000}
       >
         <ScrollArea h="calc(100vh - 80px" mx="-md">

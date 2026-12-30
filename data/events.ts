@@ -1,5 +1,8 @@
+import type { SeriesId } from './series';
+
 export type GoLiveEvent = {
   id: string;
+  series: SeriesId;
   title: string;
   /** For the Chinese version of the site; not shown on the English one. */
   titleZh: string;
@@ -15,6 +18,7 @@ export type GoLiveEvent = {
 export const events: GoLiveEvent[] = [
   {
     id: '2026-12-31-singles-nye-party',
+    series: 'meetup',
     title: 'Bay Area Singles New Year’s Eve Party',
     titleZh: '单身跨年派对',
     start: '2026-12-31T19:30:00-08:00',
@@ -28,6 +32,7 @@ export const events: GoLiveEvent[] = [
   },
   {
     id: '2026-12-31-ningxia-nye',
+    series: 'ningxia',
     title: 'Ningxia Live New Year’s Eve Music Party',
     titleZh: '柠下乐会 · 跨年音乐聚会',
     start: '2026-12-31T19:00:00-08:00',
@@ -38,6 +43,7 @@ export const events: GoLiveEvent[] = [
   },
   {
     id: '2026-12-12-tuan-ep2',
+    series: 'concerts',
     title: 'TUAN EP2 “Pocket Sketches” Release Show',
     titleZh: '图案 Tuan EP2 发布专场',
     start: '2026-12-12T19:00:00-08:00',
@@ -47,6 +53,7 @@ export const events: GoLiveEvent[] = [
   },
   {
     id: '2026-12-05-beyond-tribute',
+    series: 'concerts',
     title: 'Resonance Live Vol. 02: Beyond Tribute Night',
     titleZh: '共振现场 Vol.02 · Beyond 致敬夜',
     start: '2026-12-05T19:30:00-08:00',
@@ -56,6 +63,7 @@ export const events: GoLiveEvent[] = [
   },
   {
     id: '2026-11-21-original-music',
+    series: 'concerts',
     title: 'Original Music Concert',
     titleZh: '原创音乐会',
     start: '2026-11-21T14:00:00-08:00',
@@ -65,10 +73,11 @@ export const events: GoLiveEvent[] = [
   },
 ];
 
-export function splitEvents(now = Date.now()) {
+export function splitEvents(series?: SeriesId, now = Date.now()) {
+  const listed = series ? events.filter((event) => event.series === series) : events;
   const byStart = (a: GoLiveEvent, b: GoLiveEvent) => Date.parse(a.start) - Date.parse(b.start);
   return {
-    upcoming: events.filter((event) => Date.parse(event.end) > now).sort(byStart),
-    past: events.filter((event) => Date.parse(event.end) <= now).sort(byStart).reverse(),
+    upcoming: listed.filter((event) => Date.parse(event.end) > now).sort(byStart),
+    past: listed.filter((event) => Date.parse(event.end) <= now).sort(byStart).reverse(),
   };
 }

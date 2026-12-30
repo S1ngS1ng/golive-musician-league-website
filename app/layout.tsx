@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react';
+import type { Metadata } from 'next';
 import '@mantine/core/styles.css';
 import {
   MantineProvider,
@@ -9,6 +10,13 @@ import { theme } from '../theme';
 import { NavHeader } from '../components/nav-header/nav-header';
 import { NavThemeToggle } from '../components/nav-theme-toggle/nav-theme-toggle';
 import { Footer } from '../components/footer/footer';
+
+export const metadata: Metadata = {
+  title: {
+    default: 'GoLive Musician’s League',
+    template: '%s | GoLive Musician’s League',
+  },
+};
 
 export default function RootLayout({
   children
@@ -24,7 +32,6 @@ export default function RootLayout({
           name="viewport"
           content="minimum-scale=1, initial-scale=1, width=device-width, user-scalable=no"
         />
-        <title>GoLive Musician&#39;s League</title>
       </head>
       <body>
         <MantineProvider theme={theme} defaultColorScheme="auto">
