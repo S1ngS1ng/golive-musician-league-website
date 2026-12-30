@@ -4,6 +4,7 @@ export type GoLiveEvent = {
   id: string;
   series: SeriesId;
   title: string;
+  /** For the Chinese version of the site; not shown on the English one. */
   titleZh: string;
   /** ISO 8601 with the Pacific offset. `end` decides when an event moves to "Past". */
   start: string;
@@ -23,7 +24,7 @@ export const events: GoLiveEvent[] = [
     start: '2026-12-31T19:30:00-08:00',
     end: '2027-01-01T00:00:00-08:00',
     location: 'San Mateo (address sent after you register)',
-    description: 'A live band, games and a countdown to midnight. Weekend Meet-up Party Vol. 06, with the 恋Ai脑 app.',
+    description: 'A live band, games and a countdown to midnight. Weekend Meet-up Party Vol. 06.',
     link: {
       href: 'https://lovellect.com/events/don-t-ring-in-the-new-year-single-bay-area-singles-new-year-s-eve-party-for-100',
       label: 'Details and tickets',

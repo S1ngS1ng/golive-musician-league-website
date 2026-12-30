@@ -1,5 +1,5 @@
 import { Anchor, Container, Stack, Text, Title } from '@mantine/core';
-import { CONTACT_EMAIL, INSTAGRAM_URL, REDNOTE_NAME, REDNOTE_URL } from '../../data/contact';
+import { CONTACT_EMAIL, INSTAGRAM_URL, REDNOTE_URL } from '../../data/contact';
 
 export default function Contact() {
   return (
@@ -15,8 +15,8 @@ export default function Contact() {
           <Anchor href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@weekendjambayarea</Anchor>
         </Text>
         <Text>
-          <b>Rednote (小红书):</b>{' '}
-          <Anchor href={REDNOTE_URL} target="_blank" rel="noopener noreferrer">{REDNOTE_NAME}</Anchor>
+          <b>Rednote:</b>{' '}
+          <Anchor href={REDNOTE_URL} target="_blank" rel="noopener noreferrer">GoLive on Rednote</Anchor>
         </Text>
       </Stack>
     </Container>

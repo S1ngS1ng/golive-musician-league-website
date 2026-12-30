@@ -52,14 +52,7 @@
   font: 800 clamp(44px, 7vw, 84px)/1 var(--series-title-font);
 }
 
-.nameZh {
-  display: block;
-  margin-top: 12px;
-  font-size: 0.5em;
-}
-
 .tagline { margin-top: 24px; font-size: 20px; max-width: 32ch; }
-.taglineZh { margin-top: 8px; font-size: 17px; }
 
 .artwork svg { display: block; width: 100%; height: auto; }
 
@@ -121,7 +114,6 @@
   gap: 28px 40px;
   margin-top: 24px;
 
-  h3 span { font-weight: 500; white-space: nowrap; }
   p { margin-top: 6px; }
 }
 

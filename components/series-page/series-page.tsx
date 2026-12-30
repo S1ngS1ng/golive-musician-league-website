@@ -11,9 +11,8 @@ type SeriesPageProps = {
   /** Sets the --series-* variables listed in series-page.module.css. */
   themeClassName: string;
   tagline: string;
-  taglineZh: string;
   artwork: ReactNode;
-  formats: { name: string; nameZh: string; description: string }[];
+  formats: { name: string; description: string }[];
   joinTitle: string;
   joinText: string;
 };
@@ -25,7 +24,6 @@ function NextEvent({ event }: { event: GoLiveEvent }) {
     <div className={classes.nextEvent}>
       <div>
         <h3>{event.title}</h3>
-        <p lang="zh">{event.titleZh}</p>
         <p>{formatEventDate(event)}, {formatEventTime(event)} · {event.location}</p>
         <p>{event.description}</p>
       </div>
@@ -35,7 +33,7 @@ function NextEvent({ event }: { event: GoLiveEvent }) {
 }
 
 export function SeriesPage(props: SeriesPageProps) {
-  const { name, nameZh } = series[props.id];
+  const { name } = series[props.id];
   const { upcoming, past } = splitEvents(props.id);
   const elsewhere = splitEvents().upcoming;
 
@@ -44,12 +42,8 @@ export function SeriesPage(props: SeriesPageProps) {
       <header className={classes.hero}>
         <div className={classes.heroInner}>
           <div className={classes.heroText}>
-            <h1 className={classes.name}>
-              {name}
-              <span lang="zh" className={classes.nameZh}>{nameZh}</span>
-            </h1>
+            <h1 className={classes.name}>{name}</h1>
             <p className={classes.tagline}>{props.tagline}</p>
-            <p lang="zh" className={classes.taglineZh}>{props.taglineZh}</p>
           </div>
           <div className={classes.artwork}>{props.artwork}</div>
         </div>
@@ -85,7 +79,7 @@ export function SeriesPage(props: SeriesPageProps) {
           <ul className={classes.formats}>
             {props.formats.map((format) => (
               <li key={format.name}>
-                <h3>{format.name} <span lang="zh">{format.nameZh}</span></h3>
+                <h3>{format.name}</h3>
                 <p>{format.description}</p>
               </li>
             ))}
@@ -106,7 +100,6 @@ export function SeriesPage(props: SeriesPageProps) {
                   <time dateTime={event.start}>{formatEventDate(event)}</time>
                   <div>
                     <h3>{event.title}</h3>
-                    <p lang="zh">{event.titleZh}</p>
                     <p>{event.description}</p>
                   </div>
                 </li>

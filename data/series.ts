@@ -2,6 +2,7 @@ export type SeriesId = 'concerts' | 'weekend-jam' | 'meetup' | 'ningxia';
 
 export type Series = {
   name: string;
+  /** For the Chinese version of the site; not shown on the English one. */
   nameZh: string;
   /** Set once the series has its own page. */
   href?: string;

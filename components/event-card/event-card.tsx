@@ -5,8 +5,7 @@ import { series } from '../../data/series';
 import { formatEventDate, formatEventTime } from '../../lib/event-format';
 
 export function EventCard({ event, showDetails }: { event: GoLiveEvent; showDetails: boolean }) {
-  const { name, nameZh, href } = series[event.series];
-  const label = <>{name} <span lang="zh">{nameZh}</span></>;
+  const { name, href } = series[event.series];
 
   return (
     <Card withBorder radius="md" padding="lg">
@@ -16,13 +15,12 @@ export function EventCard({ event, showDetails }: { event: GoLiveEvent; showDeta
           {showDetails && ` · ${formatEventTime(event)}`} · {event.location}
         </Text>
         {href ? (
-          <Link href={href}><Badge variant="light" tt="none" style={{ cursor: 'pointer' }}>{label}</Badge></Link>
+          <Link href={href}><Badge variant="light" tt="none" style={{ cursor: 'pointer' }}>{name}</Badge></Link>
         ) : (
-          <Badge variant="light" color="gray" tt="none">{label}</Badge>
+          <Badge variant="light" color="gray" tt="none">{name}</Badge>
         )}
       </Group>
       <Title order={3} fz="lg" mt={4}>{event.title}</Title>
-      <Text lang="zh" size="sm">{event.titleZh}</Text>
       <Text mt="xs">{event.description}</Text>
       {showDetails && event.link && (
         <Anchor href={event.link.href} target="_blank" rel="noopener noreferrer" mt="xs">

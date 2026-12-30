@@ -9,7 +9,7 @@ import classes from './concerts.module.css';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Concerts 现场演出',
+  title: 'Concerts',
   description: 'Live sets from Bay Area bands and songwriters, presented by GoLive Musician’s League.',
 };
 
@@ -18,12 +18,10 @@ const titleFont = Archivo({ subsets: ['latin'], weight: '800', variable: '--font
 const formats = [
   {
     name: 'Resonance Live',
-    nameZh: '共振现场',
     description: 'Band nights. Vol. 02 was a tribute to the Hong Kong rock band Beyond.',
   },
   {
     name: 'Original music',
-    nameZh: '原创音乐',
     description: 'Songwriters and bands perform their own work, from shared bills to EP release shows.',
   },
 ];
@@ -34,7 +32,6 @@ export default function Concerts() {
       id="concerts"
       themeClassName={clsx(classes.theme, titleFont.variable)}
       tagline="Live sets from Bay Area bands and songwriters. Come to listen."
-      taglineZh="湾区乐队和创作人的专场，来听就好。"
       artwork={<StageArtwork />}
       formats={formats}
       joinTitle="Want to play a show?"
