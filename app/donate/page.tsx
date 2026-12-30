@@ -1,8 +1,10 @@
 import { Container, Box, Title, Text, Image, Anchor, Button, Paper, SimpleGrid, Stack } from '@mantine/core';
-import { PayPalDonateButton } from '../../components/paypal-donate-button/paypal-donate-button';
 
-// Same height, corner radius and type size as the buttons PayPal renders.
+const PAYPAL_DONATE_BUTTON_ID = 'Q768NRXRP9K44';
+
 const buttonProps = { fullWidth: true, h: 42, radius: 4, fz: 16, fw: 700 };
+// Room for four lines, so the buttons line up when the cards sit side by side.
+const descriptionProps = { mih: { md: '6.2em' } };
 
 export default async function Donate() {
   return (
@@ -18,7 +20,7 @@ export default async function Donate() {
           <Paper withBorder radius="md" p="lg">
             <Stack gap="md">
               <Title order={2} size="h3">Venmo</Title>
-              <Text>
+              <Text {...descriptionProps}>
                 Donate directly to our Venmo account.
                 <Text span visibleFrom="sm"> Open Venmo here, or scan the QR code with your phone.</Text>
               </Text>
@@ -43,16 +45,23 @@ export default async function Donate() {
           <Paper withBorder radius="md" p="lg">
             <Stack gap="md">
               <Title order={2} size="h3">PayPal or card</Title>
-              <Text>Pay with a PayPal account or a credit or debit card.</Text>
-              <PayPalDonateButton />
+              <Text {...descriptionProps}>
+                Use a PayPal account or a credit or debit card. You can give once, monthly or yearly.
+              </Text>
+              <form action="https://www.paypal.com/donate" method="post" target="_blank">
+                <input type="hidden" name="hosted_button_id" value={PAYPAL_DONATE_BUTTON_ID} />
+                <Button type="submit" {...buttonProps}>
+                  Donate with PayPal or Card
+                </Button>
+              </form>
             </Stack>
           </Paper>
 
           <Paper withBorder radius="md" p="lg" id="benevity">
             <Stack gap="md">
               <Title order={2} size="h3">Benevity</Title>
-              <Text>
-                If your company supports Benevity, you can donate through its giving portal. Log in to your company’s Benevity page and search for &quot;GoLive Musician’s League&quot;.
+              <Text {...descriptionProps}>
+                If your company uses Benevity, log in to its giving portal and search for &quot;GoLive Musician’s League&quot;.
               </Text>
               <Button
                 component="a"
