@@ -6,9 +6,9 @@ export const CardContent = [
     icon: '🎤',
   },
   {
-    title: 'Weekly Jam Nights Since 2023',
+    title: 'Live Music Since 2023',
     description:
-      'A community-driven live music stage every Saturday since 2023.',
+      'Jams, concerts and parties, about twice a month.',
     icon: '🎸',
   },
   {
