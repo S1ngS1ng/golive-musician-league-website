@@ -64,7 +64,7 @@ export function PayPalDonateButton() {
   }, []);
 
   return (
-    <Box maw={420}>
+    <Box>
       <Script
         src={SDK_URL}
         crossOrigin="anonymous"
