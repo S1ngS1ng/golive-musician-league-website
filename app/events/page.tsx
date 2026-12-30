@@ -28,7 +28,6 @@ function EventCard({ event, showDetails }: { event: GoLiveEvent; showDetails: bo
     <Card withBorder radius="md" padding="lg">
       <Text size="sm" c="dimmed">{when} · {event.location}</Text>
       <Title order={3} fz="lg" mt={4}>{event.title}</Title>
-      <Text lang="zh" size="sm">{event.titleZh}</Text>
       <Text mt="xs">{event.description}</Text>
       {showDetails && event.link && (
         <Anchor href={event.link.href} target="_blank" rel="noopener noreferrer" mt="xs">
